@@ -11,7 +11,10 @@ from engine.renderer import HEIGHT, WIDTH, Studio
 
 EPISODES = {"rose": "Rose", "butterfly": "Butterfly",
             "watch": "Watch", "cherry": "CherryTree",
-            "astronaut": "Astronaut", "bouquet": "Bouquet"}
+            "astronaut": "Astronaut", "bouquet": "Bouquet",
+            "katana": "Katana", "blackhole": "BlackHole",
+            "ironman": "IronMan", "camera": "VintageCamera",
+            "reactor": "ArcReactor", "knight": "Knight"}
 
 
 def main():
@@ -33,7 +36,7 @@ def main():
                                     studio.render_frame(frame))
             image.save(out / f"{args.episode}_{t:05.2f}.png")
         return
-    path = out / f"formflux_{args.episode}.mp4"
+    path = out / f"ganeshspace_{args.episode}.mp4"
     video, start = Mp4(path, WIDTH, HEIGHT, 30), time.time()
     for frame in range(studio.timeline.frames):
         video.write(studio.render_frame(frame))
